@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 import {
   captionFor,
@@ -184,6 +184,7 @@ export default function AiImageBadge({ lang = "de" }: Props) {
   const [result, setResult] = useState<{ url: string; embedded: boolean } | null>(null);
 
   const previewRef = useRef<HTMLCanvasElement | null>(null);
+  const previewId = useId();
   const { copied, copy } = useCopyFlag();
 
   /**
@@ -440,8 +441,8 @@ export default function AiImageBadge({ lang = "de" }: Props) {
           {embed && !canEmbed && <p className="text-xs opacity-70">{t.embedWebp}</p>}
 
           <div className="tds-card p-4">
-            <p className="mb-2 text-xs opacity-60">{t.preview}</p>
-            <canvas ref={previewRef} className="h-auto max-w-full" />
+            <p id={previewId} className="mb-2 text-xs opacity-60">{t.preview}</p>
+            <canvas ref={previewRef} className="h-auto max-w-full" role="img" aria-labelledby={previewId} />
           </div>
 
           <button type="button" className="btn btn-primary" onClick={() => void produce()} disabled={busy}>
