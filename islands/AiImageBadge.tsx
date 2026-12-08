@@ -300,7 +300,7 @@ export default function AiImageBadge({ lang = "de" }: Props) {
         paste
         onFiles={(files) => onFile(files[0])}
       >
-        <span className="block text-xs opacity-60">{t.chooseHint}</span>
+        <span className="block text-xs opacity-70">{t.chooseHint}</span>
       </FileDropZone>
 
       {image && (
@@ -334,7 +334,7 @@ export default function AiImageBadge({ lang = "de" }: Props) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs opacity-60">{t.presets}:</span>
+            <span className="text-xs opacity-70">{t.presets}:</span>
             {presetTexts(lang).map((preset) => (
               <button
                 key={preset}
@@ -435,13 +435,13 @@ export default function AiImageBadge({ lang = "de" }: Props) {
             />
             <span>
               {t.embed}
-              <span className="mt-0.5 block text-xs opacity-60">{t.embedHint}</span>
+              <span className="mt-0.5 block text-xs opacity-70">{t.embedHint}</span>
             </span>
           </label>
           {embed && !canEmbed && <p className="text-xs opacity-70">{t.embedWebp}</p>}
 
           <div className="tds-card p-4">
-            <p id={previewId} className="mb-2 text-xs opacity-60">{t.preview}</p>
+            <p id={previewId} className="mb-2 text-xs opacity-70">{t.preview}</p>
             <canvas ref={previewRef} className="h-auto max-w-full" role="img" aria-labelledby={previewId} />
           </div>
 
@@ -464,7 +464,7 @@ export default function AiImageBadge({ lang = "de" }: Props) {
         // generators: that one is in the tree from the start and would animate
         // on page load, which is what cost this site its LCP once before.
         <div className="tds-card tds-appear space-y-3 p-4">
-          <p className="text-xs opacity-60">{t.result}</p>
+          <p className="text-xs opacity-70">{t.result}</p>
           <img src={result.url} alt={t.resultAlt} className="h-auto max-h-64 max-w-full" />
           <p className="text-sm opacity-80">{result.embedded ? t.embedded : t.notEmbedded}</p>
           {/* Ein Anker mit fertiger Object-URL lädt selbst herunter; der
@@ -486,8 +486,8 @@ export default function AiImageBadge({ lang = "de" }: Props) {
         </button>
       </div>
 
-      <p className="text-xs opacity-60">{t.exifNote}</p>
-      <p className="text-xs opacity-60">{t.privacyNote}</p>
+      <p className="text-xs opacity-70">{t.exifNote}</p>
+      <p className="text-xs opacity-70">{t.privacyNote}</p>
     </div>
   );
 }

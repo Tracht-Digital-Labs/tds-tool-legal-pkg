@@ -22,7 +22,7 @@ afterEach(cleanup);
 
 const user = () => userEvent.setup({ delay: null });
 
-const preview = () => document.querySelector("output")?.textContent ?? "";
+const preview = () => document.querySelector('[role="region"]')?.textContent ?? "";
 
 describe("Oberfläche", () => {
   it("zeigt den Hinweis, dass der Text ein Muster ist", () => {

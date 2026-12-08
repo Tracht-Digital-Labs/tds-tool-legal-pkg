@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 import {
   downloadHtml,
@@ -50,7 +50,7 @@ export function Field({ label, value, onChange, placeholder, type = "text", hint
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
       />
-      {hint ? <span className="mt-1 block text-xs opacity-60">{hint}</span> : null}
+      {hint ? <span className="mt-1 block text-xs opacity-70">{hint}</span> : null}
     </label>
   );
 }
@@ -75,7 +75,7 @@ export function Area({ label, value, onChange, placeholder, rows = 4, hint }: Ar
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
       />
-      {hint ? <span className="mt-1 block text-xs opacity-60">{hint}</span> : null}
+      {hint ? <span className="mt-1 block text-xs opacity-70">{hint}</span> : null}
     </label>
   );
 }
@@ -99,7 +99,7 @@ export function Choice<T extends string>({ label, value, options, onChange, hint
           </option>
         ))}
       </select>
-      {hint ? <span className="mt-1 block text-xs opacity-60">{hint}</span> : null}
+      {hint ? <span className="mt-1 block text-xs opacity-70">{hint}</span> : null}
     </label>
   );
 }
@@ -122,7 +122,7 @@ export function Check({ label, checked, onChange, hint }: CheckProps) {
       />
       <span>
         {label}
-        {hint ? <span className="mt-0.5 block text-xs opacity-60">{hint}</span> : null}
+        {hint ? <span className="mt-0.5 block text-xs opacity-70">{hint}</span> : null}
       </span>
     </label>
   );
@@ -162,7 +162,7 @@ export function Radios<T extends string>({ legend, name, value, options, onChang
             />
             <span>
               {option.label}
-              {option.hint ? <span className="mt-0.5 block text-xs opacity-60">{option.hint}</span> : null}
+              {option.hint ? <span className="mt-0.5 block text-xs opacity-70">{option.hint}</span> : null}
             </span>
           </label>
         ))}
@@ -263,20 +263,29 @@ export function DocumentOutput({ lang, title, sections, missing, filenameBase }:
   const { copied, copy } = useCopyFlag();
   const text = renderText(title, sections);
   const html = renderHtml(title, sections);
+  const headingId = useId();
 
   return (
     <div className="space-y-3">
       {missing.length > 0 && <p className="text-xs opacity-70">{t.missing(missing.join(", "))}</p>}
 
-      <h2 className="text-sm font-semibold tracking-wide uppercase opacity-70">{t.preview}</h2>
+      <h2 id={headingId} className="text-sm font-semibold tracking-wide uppercase opacity-70">{t.preview}</h2>
 
       {/* Die Utilities sitzen auf dem inneren Element: ungelayertes CSS aus
           tds-shared schlaegt jede Tailwind-Utility auf DEMSELBEN Element, und
           `.tds-card` bringt seine eigene Flaeche mit. */}
       <div className="tds-card p-4">
-        <output className="block max-h-96 w-full overflow-auto text-sm whitespace-pre-wrap">
+        {/* A named, focusable region, not an <output>: the text scrolls, so
+            the keyboard has to reach it (WCAG 2.1.1), and an <output> is a
+            live region that read the whole document out on every keystroke. */}
+        <div
+          className="block max-h-96 w-full overflow-auto text-sm whitespace-pre-wrap"
+          role="region"
+          aria-labelledby={headingId}
+          tabIndex={0}
+        >
           {text}
-        </output>
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -299,7 +308,7 @@ export function DocumentOutput({ lang, title, sections, missing, filenameBase }:
         </button>
       </div>
 
-      <p className="text-xs opacity-60">{t.footer}</p>
+      <p className="text-xs opacity-70">{t.footer}</p>
     </div>
   );
 }
